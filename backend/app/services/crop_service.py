@@ -1,11 +1,26 @@
-def recommend_crop():
+def recommend_crop(data):
 
-    recommendation = {
-        "crop": "Rice",
-        "soil": "Loamy",
-        "temperature": "25-30°C",
-        "humidity": "70-90%",
-        "message": "Rice is recommended based on current conditions."
+    if (
+        data.temperature >= 25
+        and data.humidity >= 70
+        and data.rainfall >= 150
+    ):
+        crop = "Rice"
+        soil = "Loamy"
+
+    elif data.temperature >= 18:
+        crop = "Wheat"
+        soil = "Clay"
+
+    else:
+        crop = "Maize"
+        soil = "Sandy"
+
+    return {
+        "recommended_crop": crop,
+        "recommended_soil": soil,
+        "temperature": data.temperature,
+        "humidity": data.humidity,
+        "ph": data.ph,
+        "rainfall": data.rainfall
     }
-
-    return recommendation

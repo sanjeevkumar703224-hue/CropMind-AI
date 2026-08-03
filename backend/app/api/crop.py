@@ -1,6 +1,7 @@
 from fastapi import APIRouter
-from services.crop_service import recommend_crop
 
+from schemas.crop_schema import CropInput
+from services.crop_service import recommend_crop
 
 router = APIRouter(
     prefix="/crop",
@@ -8,6 +9,6 @@ router = APIRouter(
 )
 
 
-@router.get("/")
-def get_crop():
-    return recommend_crop()
+@router.post("/recommend")
+def crop_recommendation(data: CropInput):
+    return recommend_crop(data)
