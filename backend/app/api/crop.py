@@ -1,4 +1,4 @@
-from fastapi import APIRoute
+from fastapi import APIRouter
 
 from schemas.crop_schema import CropInput
 from services.crop_service import recommend_crop
